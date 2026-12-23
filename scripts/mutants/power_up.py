@@ -1,0 +1,23 @@
+TEST = "check-power-up"
+MUTANTS = [
+    ("ttl", "power_up.cpp", "o.i32(0x88) < 0", "o.i32(0x88) <= 0"),
+    ("phase", "power_up.cpp", "o.u32(0x38) + 1", "o.u32(0x38) + 2"),
+    ("stride", "power_up.cpp", "i += 3", "i += 4"),
+    ("hover", "power_up.cpp", "|| u.u16(0x3a)", ""),
+    ("rectangle", "power_up.cpp", "dx > 28", "dx >= 28"),
+    ("mask", "power_up.cpp", "card ? 3 : mask", "card ? 3 : 3"),
+    ("edge", "power_up.cpp", "tx <= 0 || ty <= 0", "tx < 0 || ty < 0"),
+    ("clock", "power_up.cpp", "o.i32(0x34) > 6", "o.i32(0x34) >= 6"),
+    ("structures", "power_up.cpp", "if (kind == 0) kind = 14", "if (kind == 0) kind = 13"),
+    ("report", "mission_step.cpp", "text_row(c.text, row), 400", "text_row(c.text, row), 401"),
+    ("repeat", "power_up.cpp", "|| (u.u32(0x688) & 4)", ""),
+    ("shared", "power_up.cpp", "w.tables.units.at(u.i16(2))", "w.tables.units.at(member.i16(2))"),
+    ("rank", "power_up.cpp", "kind == 13 ? 1 : 2", "kind == 13 ? 1 : 1"),
+    ("sight", "power_up.cpp", "std::min<int>(900", "std::min<int>(901"),
+    ("credits", "power_up.cpp", "bank] += 15000", "bank] += 10000"),
+    ("timer", "power_up.cpp", "0x698, 4400", "0x698, 4401"),
+    ("limits", "power_up.cpp", "std::min<int>(5", "std::min<int>(6"),
+    ("discount", "power_up.cpp", "bank] = 3000", "bank] = 2999"),
+    ("summons", "power_up.cpp", "types[(tx + ty) & 7]", "types[(tx - ty) & 7]"),
+    ("hand", "power_up.cpp", "== 3 ? 24", "== 3 ? 25"),
+]

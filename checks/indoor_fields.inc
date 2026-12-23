@@ -1,0 +1,21 @@
+// First address, base of its array and the corresponding portable data.
+// Each slice spans the apparent owner through the last weapon word.
+SLICE(0x67f740, 0x67bd90, w.layers.o)
+SLICE(0x6d8710, 0x6d7990, p.editor.macro_land.bytes)
+SLICE(0x6e6110, 0x6e5c50, w.layers.cy)
+SLICE(0x6f3b10, 0x6e75c0, s.rows_6e75c0)
+SLICE(0x737d10, 0x71b600, w.slots)
+SLICE(0x76e510, 0x7633a0, w.mission.forward)
+SLICE(0x77bf10, 0x77b770, w.mission.inverse)
+SLICE(0x797310, 0x78fde0, s.field_78fde0.bytes)
+SLICE(0x7a4d10, 0x79fdf0, q.field_79fdf0.bytes)
+SLICE(0x81f710, 0x805df0, f.world.buildings)
+SLICE(0x83ab10, 0x83a4d0, s.grid_83a4d0)
+SLICE(0x855f10, 0x8532e0, f.world.tables.vdepend.bytes)
+SLICE(0x92ff10, 0x92ab60, q.field_92ab60.bytes)
+SLICE(0x9e1110, 0x9e0c10, p.lights_9e0c10)
+// Index 2188 crosses from the vent X coordinates into Y.
+SLICE(0xa237d0, 0xa236b0, w.mission.objects.indoor_x, 0x70)
+SLICE(0xa23840, 0xa23840, w.mission.objects.indoor_y, 0x28)
+SLICE(0xa4e110, 0xa239f0, q.field_a239f0.bytes)
+SLICE(0xa76f10, 0xa740d8, p.display_queues[2].commands)

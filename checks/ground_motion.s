@@ -1,0 +1,81 @@
+.code32
+cli
+cld
+mov $0x3ff000,%esp
+.set unit,0x67fe10
+.set slot,unit+0x6d0*3
+.set cell,43*128+55
+.set search,0x6e75c0+0x2ef4*2
+.macro dump addr, count
+mov $\addr,%esi
+mov $\count,%ecx
+call trace_bytes
+.endm
+.irp k,0,1,2,4,5
+movw $2,unit+0x6d0*\k
+movw $4,unit+0x6d0*\k+2
+movw $1,unit+0x6d0*\k+12
+.endr
+movw $13,unit+0x6d0*2+2
+movw $1,unit+0x6d0*4
+movl $32,unit+0x6d0*5+0x2c
+movl $(47*32*65536),unit+0x6d0+24
+movl $(55*32*65536),unit+0x6d0+28
+movl $2,0x805df0
+movl $1,0x805df8
+movl $45,0x805e08
+movl $54,0x805e0c
+movl $2,0x805e10
+movl $2,0x805e14
+movw $1,0x803c40
+movw $1,0x668ccc
+movl $1,0x4aee00
+movw $1,0x71667c
+movw $5,0x6e5b38
+movw $0,0x83a402
+mov $0x8352f0,%edi
+mov $16384,%ecx
+mov $1,%al
+rep stosb
+mov 0x180000,%eax
+call trace_dword
+next:
+mov 0x180004,%esi
+push %esi
+mov $(8+0x6d0),%ecx
+call trace_bytes
+mov %esi,0x180004
+pop %esi
+mov (%esi),%ax
+mov %ax,0x6df0f8
+mov 2(%esi),%ax
+mov %ax,0x70db34
+mov 4(%esi),%al
+mov %al,0x6d3920+cell
+mov 6(%esi),%al
+mov %al,0x8352f0+cell
+add $8,%esi
+mov $slot,%edi
+mov $(0x6d0/4),%ecx
+rep movsl
+movw $8,search
+movw $17,0x6dd174
+movw $0,0x66ccf0
+movw $0,0x834f94
+mov $0x671a20,%edi
+mov $84,%ecx
+xor %eax,%eax
+rep stosb
+push $3
+mov $0x44e8d0,%eax
+call *%eax
+add $4,%esp
+dump slot,0x6d0
+dump search,2
+dump 0x6dd174,2
+dump 0x66ccf0,2
+dump 0x671a20,84
+decl 0x180000
+jnz next
+jmp trace_finish
+.include "trace_buffer.inc"

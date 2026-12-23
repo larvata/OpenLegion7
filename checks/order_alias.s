@@ -1,0 +1,49 @@
+.code32
+cli
+cld
+mov $0x3ff000,%esp
+.set u,0x67fe10
+movw $1,0x803c40
+movw $0,0x71667c
+movw $2,u
+movw $4,u+2
+movw $1,u+12
+movl $(43*32*65536),u+24
+movl $(55*32*65536),u+28
+movw $-1,u+0xd6
+mov 0x180000,%eax
+call trace_dword
+next:
+mov 0x180004,%esi
+mov $8,%ecx
+call trace_bytes
+mov %esi,0x180004
+movzwl -8(%esi),%eax
+movzwl -6(%esi),%edx
+push %edx
+push %eax
+push $-1
+push $-1
+push $1
+push $0
+shl $7,%eax
+add %edx,%eax
+mov -4(%esi),%cl
+mov %cl,0x8352f0(%eax)
+mov -3(%esi),%cl
+mov %cl,0x6d3920(%eax)
+mov -2(%esi),%al
+mov $0x8352f0,%edi
+mov $16384,%ecx
+rep stosb
+movw $-1,u+0x82
+mov $0x423f70,%eax
+call *%eax
+add $24,%esp
+mov $u,%esi
+mov $1744,%ecx
+call trace_bytes
+decl 0x180000
+jnz next
+jmp trace_finish
+.include "trace_buffer.inc"

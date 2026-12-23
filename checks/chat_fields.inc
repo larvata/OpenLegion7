@@ -1,0 +1,10 @@
+// Additional fields for the 0x465540 message editor.
+FIELD(0x716d64, 2, s.field_716d64)
+FIELD(0x70e354, 2, m.field_70e354)
+FIELD(0x4e1468, 2, p.field_4e1468)
+FIELD(0x4e0d88, 24, p.message_4e0d88)
+FIELD(0x834a20, 24, p.sent_834a20)
+FIELD(0x4e1030, 80, p.scratch_4e1030)
+FIELD(0x83a3f2, 2, s.field_83a3f2)
+FIELD(0x672d80, 32768, g.grid_672d80)
+FIELD(0x78b770, 1024, r.names)

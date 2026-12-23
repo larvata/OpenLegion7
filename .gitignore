@@ -1,0 +1,24 @@
+# OS / Editor
+.DS_Store
+*.swp
+*~
+
+# The user's installer, installation and saves (never commit)
+workspace/
+/gamedata/*
+!/gamedata/PUT_GAME_FILES_HERE.md
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.sav
+*.SAV
+
+# Build outputs, caches, disassembly and raw captures
+build/
+__pycache__/
+*.o
+*.dSYM/
+*.multiboot
+checks/*.disasm.txt
+checks/*.bin

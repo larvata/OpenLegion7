@@ -1,0 +1,20 @@
+TEST = "check-mission-step"
+MUTANTS = [
+    ("last unit", "mission_step.cpp", "int i = 0; i < 180; ++i", "int i = 0; i < 179; ++i"),
+    ("flash", "mission_step.cpp", "if (i & 3) world.create(4, 1, u.", "if (i & 2) world.create(4, 1, u."),
+    ("headquarters", "mission_step.cpp", "b.set32(0x54, 0x200000);", "b.set32(0x54, 0x200001);"),
+    ("extent", "mission_step.cpp", "b.u16(0x18) + b.u16(0x20)", "b.u16(0x18) + b.u16(0x20) - 1"),
+    ("crossing", "mission_step.cpp", "if (ending < 0) {", "if (ending <= 0) {"),
+    ("unit removal", "mission_step.cpp", "u.i16(0) == team) destroy_unit", "u.i16(0) != team) destroy_unit"),
+    ("status", "mission_step.cpp", "has quit.", "has left."),
+    ("leave", "mission_step.cpp", "timers.at(s.field_668ccc)) > 5", "timers.at(s.field_668ccc)) > 6"),
+    ("chat", "mission_step.cpp", "line[50] = 0;", "line[49] = 0;"),
+    ("speed", "mission_step.cpp", "s.field_507478 = s.field_80315e = 1;", "s.field_507478 = s.field_80315e = 2;"),
+    ("timeout", "mission_step.cpp", "if (std::int32_t(counter) > 0x6270)", "if (std::int32_t(counter) > 0x6272)"),
+    ("action", "mission_step.cpp", "step.field_4b56f8 > 480) status(1)", "step.field_4b56f8 > 481) status(1)"),
+    ("surrender", "mission_step.cpp", "step.field_4b56f8 <= 30", "step.field_4b56f8 < 30"),
+    ("reinforcements", "mission_step.cpp", "33, 34, 38, 34, 36, 33", "33, 34, 38, 34, 36, 34"),
+    ("wrap", "mission_step.cpp", "s.profile.x[1] + 10", "s.profile.x[1] + 8"),
+    ("self-destruct", "mission_step.cpp", "create_unit_in_step(context, 0xa6,", "create_unit_in_step(context, 0x29a,"),
+    ("report", "mission_step.cpp", "format_row(c.text, 283)", "format_row(c.text, 282)"),
+]

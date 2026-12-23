@@ -1,0 +1,12 @@
+region 0x550cbc,4
+region 0x550c90,8
+region 0x550dc0,8
+region 0x550e40,8
+region 0x550d90,8
+region 0x550d60,8
+region 0x5921e0,8
+region 0x5921b0,8
+region 0x550cc0,32
+region 0x552130,24
+region 0x592210,32
+region 0x5521b0,262144

@@ -1,0 +1,21 @@
+TEST = "check-projectile"
+MUTANTS = [
+    ("travel", "projectile.cpp", "dx * 8", "dx * 7"),
+    ("glow", "projectile.cpp", "k == length / 2", "k == length / 2 + 1"),
+    ("timing", "projectile.cpp", "clamp(std::int32_t(life - o.u32(0x88)) / 5", "clamp(std::int32_t(life - o.u32(0x88)) / 6"),
+    ("range", "projectile.cpp", "limit > dist", "limit >= dist"),
+    ("previous position", "projectile.cpp", "o.u32(0x10) - o.i32(0x40) / 2", "o.u32(0x10) - o.i32(0x40) / 4"),
+    ("damage", "projectile.cpp", "0x2aab", "0x2aaa"),
+    ("splash", "projectile.cpp", "range(target) < 64", "range(target) <= 64"),
+    ("owner", "projectile.cpp", "return layer[offset] |", "return 0 |"),
+    ("shield", "projectile.cpp", "primary ? unit(row).u32(0x30)", "primary ? unit(row).u32(0x2c)"),
+    ("terrain", "projectile.cpp", "0xbbc, 0xbd0", "0xbbd, 0xbd1"),
+    ("light", "emplacement.cpp", "254) bytes[0] = 254", "254) bytes[0] = 253"),
+    ("rank", "damage.cpp", "threshold[]{6, 20", "threshold[]{7, 20"),
+    ("reward", "damage.cpp", "cash[]{100, 250", "cash[]{101, 250"),
+    ("neutral credits", "damage.cpp", "counts[index + 1] = std::uint16_t(sum >> 16);", "counts[index + 1] = 0;"),
+    ("points", "damage.cpp", "owner = shooter;", "owner = victim;"),
+    ("packet", "damage.cpp", "set32(0x10, remaining);", "set32(0x10, remaining + 1);"),
+    ("label", "object_frame.cpp", "life >= 269", "life >= 300"),
+    ("large text", "object_frame.cpp", "reward - 123", "reward - 124"),
+]

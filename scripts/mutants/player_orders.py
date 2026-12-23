@@ -1,0 +1,20 @@
+TEST = "check-player-controls"
+MUTANTS = [
+    ("cloak", "player_controls.cpp", "u.i16(0x654) > 20", "u.i16(0x654) >= 20"),
+    ("power", "player_controls.cpp", "lead.u16(0x676) - c.world", "lead.u16(0x676) + c.world"),
+    ("bar", "player_controls.cpp", "lead.i16(0x676) / 2", "lead.i16(0x676) / 3"),
+    ("font", "player_controls.cpp", "== 1 ? 12 : 9", "== 1 ? 12 : 8"),
+    ("control", "player_controls.cpp", "if (friendly(id)) r.field_66cdd0", "if (id != 0xffff) r.field_66cdd0"),
+    ("recall", "player_controls.cpp", "if (!friendly(id)) continue;", "if (id == 0xffff) continue;"),
+    ("center", "player_controls.cpp", "cell - size / 2", "cell - size / 3"),
+    ("stop", "player_controls.cpp", "0x1f ? 1 : 2", "0x1f ? 2 : 1"),
+    ("radar", "player_controls.cpp", "if (!radar_target(c, x, y, false))", "if (true)"),
+    ("label", "player_controls.cpp", "order == 7 ? 178 : 174", "order == 7 ? 174 : 178"),
+    ("menu", "player_controls.cpp", "if (left + 78 >=", "if (left + 8 >="),
+    ("shift", "player_controls.cpp", "if (m.field_716632) s.field_859580", "if (!m.field_716632) s.field_859580"),
+    ("state", "player_controls.cpp", "states[]{1, 3, 2}", "states[]{1, 2, 3}"),
+    ("cancel", "player_controls.cpp", "if (choice == 3)", "if (choice == 2)"),
+    ("blocked", "player_controls.cpp", "x = I(pos << 5)", "x = I(pos << 4)"),
+    ("formation", "player_controls.cpp", "I(x + dx*32)", "I(x + dx*33)"),
+    ("speech", "player_controls.cpp", "if (c.cursors.effects.mask(3) == 3)", "if (c.cursors.effects.mask(3) == 2)"),
+]

@@ -1,0 +1,21 @@
+TEST = "check-carrier"
+MUTANTS = [
+    ("crew", "carrier.cpp", "p.set16(0xc2, 1)", "p.set16(0xc2, 0)"),
+    ("height", "carrier.cpp", "u.u32(0x38) - 2", "u.u32(0x38) - 0x20000"),
+    ("cargo", "carrier.cpp", "if (u.i16(off) == -1) return;", "if (u.i16(off) == 1) return;"),
+    ("rise", "carrier.cpp", "0xa00 - lift()", "0xa01 - lift()"),
+    ("quarter", "carrier.cpp", "divisor = 4", "divisor = 3"),
+    ("turn", "carrier.cpp", "0x8000 : -0x8000", "0x8001 : -0x7000"),
+    ("reserve", "carrier.cpp", "if (mine && (!v.u16(0) || !v.u16(12)))", "if (!mine && (!v.u16(0) || !v.u16(12)))"),
+    ("load", "carrier.cpp", "b.i32(0xa0) < load", "b.i32(0xa0) <= load"),
+    ("capacity", "carrier.cpp", "b.u32(0xa0) + load) >", "b.u32(0xa0) + load) >="),
+    ("left", "carrier.cpp", "loaded ? 48 : 56", "loaded ? 56 : 48"),
+    ("route", "carrier.cpp", "u.set16(0x66, u.u16(0x62))", "u.set16(0x66, 0)"),
+    ("near", "carrier.cpp", "if (close(64))", "if (close(63))"),
+    ("dock", "carrier.cpp", "u.i16(0xa8) < 20", "u.i16(0xa8) <= 20"),
+    ("height gate", "carrier.cpp", "u.i32(0x38) > 0x4000;", "u.i32(0x38) >= 0x4000;"),
+    ("cooldown", "carrier.cpp", "b.set32(0x6c, 120)", "b.set32(0x6c, 119)"),
+    ("deposit", "carrier.cpp", "b.u32(0xa0) + cargo", "b.u32(0xa0) + cargo + 1"),
+    ("footprint", "carrier.cpp", "w.mark_rectangle(b.i16(0x18)", "w.mark_rectangle(b.i16(0x18)+1"),
+    ("inactive", "carrier.cpp", "if (s.field_4aee00 == 1) order_vehicle(c, id, 10, -1", "if (true) order_vehicle(c, id, 10, -1"),
+]

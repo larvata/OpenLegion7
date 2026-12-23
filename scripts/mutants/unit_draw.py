@@ -1,0 +1,21 @@
+TEST = "check-unit-draw"
+MUTANTS = [
+    ("clip", "unit_draw.cpp", "visible(-176, -131", "visible(-175, -131"),
+    ("angle", "unit_draw.cpp", "((angle + 4) >> 3) - 3", "((angle + 3) >> 3) - 3"),
+    ("flash", "unit_draw.cpp", "pose == -1 && u.i16(0x670)", "pose == 99 && u.i16(0x670)"),
+    ("last", "unit_draw.cpp", "pose <= 914) {\n            frame = 15", "pose < 914) {\n            frame = 15"),
+    ("side", "unit_draw.cpp", "banks[u.i16(4) == 1]", "banks[u.i16(4) == 0]"),
+    ("truck", "unit_draw.cpp", "x - 42, y - 28", "x - 42, y - 27"),
+    ("order", "unit_draw.cpp", "u.i16(0x62) == 14", "u.i16(0x62) == 15"),
+    ("carrier", "unit_draw.cpp", "x - 25, y - lift - 16", "x - 25, y - 16"),
+    ("hull", "unit_draw.cpp", "type == 9 || type == 3", "type == 9"),
+    ("mortar", "unit_draw.cpp", "fired && flash < 5", "fired && flash < 3"),
+    ("priest", "unit_draw.cpp", "priest ? 224 : 216", "priest ? 225 : 216"),
+    ("slave", "unit_draw.cpp", "176 + (((angle", "175 + (((angle"),
+    ("infantry", "unit_draw.cpp", "312 + 2 *", "312 + 3 *"),
+    ("banner", "unit_draw.cpp", "type == 6 &&", "type == 8 &&"),
+    ("spider", "unit_draw.cpp", "in_view(-64, -48", "visible(-64, -48"),
+    ("walker", "unit_draw.cpp", "height(0x4b5e80)", "height(0x4b5e82)"),
+    ("rockets", "unit_draw.cpp", "u.i16(0x98) > 30", "u.i16(0x98) >= 30"),
+    ("mobile", "unit_draw.cpp", "second ? 40 : 48", "second ? 50 : 48"),
+]

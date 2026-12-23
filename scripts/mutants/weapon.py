@@ -1,0 +1,21 @@
+TEST = "check-weapon"
+MUTANTS = [
+    ("hull", "weapon.cpp", "corrected ? ox", "true ? ox"),
+    ("turret", "weapon.cpp", "side + (u.i16(0x52) & ~1)", "side + u.i16(0x52)"),
+    ("middle", "weapon.cpp", "std::int32_t(x2 - x) / 2", "std::int32_t(x2 - x) / 3"),
+    ("delay", "weapon.cpp", "0x96) / divisor", "0x96) / (divisor+1)"),
+    ("wait", "weapon.cpp", "0x670) <= 12", "0x670) < 12"),
+    ("burst", "weapon.cpp", "n < 20", "n < 19"),
+    ("sequence", "weapon.cpp", "sequence += 3", "sequence += 2"),
+    ("cooldown", "weapon.cpp", "cooldown = 50", "cooldown = 51"),
+    ("yaw", "weapon.cpp", "0x3ff000", "0x3f0000"),
+    ("reload", "weapon.cpp", "(px & 7) * 4", "(px & 7) * 3"),
+    ("scatter", "weapon.cpp", "main.remainder(spread)", "effects.remainder(spread)"),
+    ("short range", "weapon.cpp", "ty) < 180", "ty) <= 180"),
+    ("pursuit", "unit_update.cpp", "if (dist < limit) return;", "if (dist <= limit) return;"),
+    ("detonation", "unit_update.cpp", "create(29, u.i16(0)", "create(28, u.i16(0)"),
+    ("detour", "retreat.cpp", "bx, by) > distance", "bx, by) >= distance"),
+    ("history", "retreat.cpp", "k == 19 ? 0", "k == 19 ? 1"),
+    ("turn rate", "retreat.cpp", "0x3ff000", "0x3f0000"),
+    ("velocity", "retreat.cpp", "axis) * speed) >> 16", "axis) * speed) >> 17"),
+]

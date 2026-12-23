@@ -1,0 +1,21 @@
+TEST = "check-mission-options"
+MUTANTS = [
+    ("thumbnail", "mission_options.cpp", "pixel == 0x9f", "pixel == 0x9e"),
+    ("depth", "mission_options.cpp", "i < 32", "i < 31"),
+    ("speed", "mission_options.cpp", "4 - s.field_4afbe0", "5 - s.field_4afbe0"),
+    ("ramp", "mission_options.cpp", "events.ramp(level, 2)", "events.ramp(level, 3)"),
+    ("menu", "mission_options.cpp", "130 + 27*i", "130 + 28*i"),
+    ("load", "mission_options.cpp", "p.field_4b95e8 = 123", "p.field_4b95e8 = 321"),
+    ("leave", "mission_options.cpp", "++s.reset.counters_40f5f6[8]", "--s.reset.counters_40f5f6[8]"),
+    ("exit", "mission_options.cpp", "p.field_4b95e4 = 666", "p.field_4b95e4 = 0"),
+    ("mask", "mission_options.cpp", "&& game.mode) continue", "&& game.mode == 2) continue"),
+    ("mode", "mission_options.cpp", "g.screen.field_4d8578 = 1", "g.screen.field_4d8578 = 0"),
+    ("palette", "mission_palette.cpp", "const bool first = terrain == 2", "const bool first = terrain == 1"),
+    ("terrain", "mission_palette.cpp", "load_xfd(app, memory, false, terrain)", "load_xfd(app, memory, false, 0)"),
+    ("colour", "mission_palette.cpp", "byte <<= 2;", "byte <<= 1;"),
+    ("clock", "mission_options.cpp", "std::int16_t(original_ticks)", "std::int16_t(original_ticks + 1)"),
+    ("baseline", "mission_loop.cpp", "            loop.baseline = events.ticks();", "            loop.baseline = 0;"),
+    ("null", "mission_palette.cpp", "void GraphicMemory::release_address(std::uint32_t pointer) {",
+     "void GraphicMemory::release_address(std::uint32_t pointer) { if (!pointer) return;"),
+    ("free", "menu.cpp", "{8, 6, 7, 0, 1, 2, 3, 4, 5}", "{0, 1, 2, 3, 4, 5, 6, 7, 8}"),
+]

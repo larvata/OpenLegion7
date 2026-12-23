@@ -1,0 +1,81 @@
+# Raw layers in 0x402d07 order. Run the original decode, rebuild and transforms.
+.macro prepare_layers
+pushal
+mov 0x175000,%eax
+mov 0x175100(,%eax,4),%esi
+.macro layer address,size
+mov $\address,%edi
+mov $(\size/4),%ecx
+rep movsl
+.endm
+layer 0x773450,32768
+layer 0x8352f0,16384
+layer 0x67bd90,16384
+layer 0x84a500,32768
+layer 0x6df710,6000
+layer 0x6e5c50,6000
+layer 0x6e4e80,3000
+.purgem layer
+mov 0x6df710+5998,%ax
+mov %ax,0x754f74
+xor %esi,%esi
+mov $0x402d94,%eax
+call *%eax
+push $1
+push $128
+push $128
+mov $0x46e1f0,%eax
+call *%eax
+add $12,%esp
+popal
+.endm
+.macro team_spans action
+\action 0x78b770,1024
+.irp addr,0x70db60,0x6dd2a0,0x719f90,0x6dd180,0x8046d0,0x66d8f0,0x7534c0,0x66d3b0,0x7fbe30,0x7f7df0
+\action \addr,16
+.endr
+.irp addr,0x716d70,0x716640,0x716660,0x70d860,0x804320,0x834fa0,0x7533d0,0x804700,0x85e7d0,0x71b330
+\action \addr,16
+.endr
+.irp addr,0x803180,0x70db20,0x716d50,0x672d60,0x77b490,0x6df3c0,0x6df140,0x8030f0,0x803100,0x859720
+\action \addr,16
+.endr
+.irp addr,0x835260,0x7f7e00,0x834a00,0x7533e0,0x7ffe60
+\action \addr,32
+.endr
+\action 0x70db50,8
+\action 0x753440,128
+\action 0x83a410,160
+.irp addr,0x6724b0,0x834a80,0x6683f0,0x754fb0,0x852b20
+\action \addr,1280
+.endr
+\action 0x6df160,80
+\action 0x67fde0,24
+\action 0x66cdd0,960
+\action 0x6cc880,192
+.irp addr,0x66cd30,0x6dd280,0x6dd2c0,0x7ffec0,0x7ffeb0,0x66cd90,0x668cd0,0x7733c0,0x7733e0,0x67fe00,0x6dd240
+\action \addr,16
+.endr
+\action 0x853050,640
+\action 0x6df3e0,800
+\action 0x75baa0,12960
+.endm
+.macro team_results
+team_spans region
+region 0x66ccf2,2
+region 0x6df700,2
+region 0x6df702,2
+region 0x66cda4,2
+region 0x66cda6,2
+region 0x835150,2
+region 0x66ccf4,2
+region 0x6dd208,2
+region 0x7168ce,2
+region 0x71693e,2
+region 0x859528,2
+region 0x85952a,2
+region 0x75ba10,2
+region 0x668ccc,2
+region 0x6ccad8,4
+region 0x90a27c,4
+.endm

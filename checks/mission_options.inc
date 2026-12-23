@@ -1,0 +1,74 @@
+# Run the full 0x41c860 including the escape menu, the palette rebuild
+# and the final timeGetTime. Observe sound calls at the XM ramp boundary.
+movl $(0x100020+options_clock-base),0xac4658
+jump 0x489d51,device
+jump 0x4321f0,save
+movl 0x1d0030,%eax
+mov %ax,0x70db34
+movl 0x1d0034,%eax
+mov %ax,0x8574f8
+movl 0x1d0038,%eax
+mov %eax,%ecx
+and $1,%ecx
+mov %ecx,0x4c4620
+shr %eax
+mov %eax,%ecx
+and $1,%ecx
+mov %ecx,0x50748c
+shr %eax
+mov %eax,%ecx
+and $1,%ecx
+mov %ecx,0x5474a4
+shr %eax
+mov %eax,0x719fa4
+movl 0x1d003c,%eax
+mov %eax,0x4afbe0
+movl $44000,0x507470
+movl $3,0x547498
+movw $1,0x668ccc
+movw $1,0x6e5a60
+movw $321,0x4b95e8
+movw $1,0x71b3e2
+movl $0x12340005,0x8564ec
+movl $0x3b00000,0x66cd44
+movw $1,0x4d7df0
+movl $0x3b01000,0xaa210c
+movb $3,0xaa2820
+mov $0x3b00000,%edi
+mov $768,%ecx
+xor %eax,%eax
+1: stosb
+inc %eax
+loop 1b
+movb 0x1d0034,%al
+mov %al,0x3b00009
+go 0x41c860
+region 0x1d0010,20
+region 0x190304,4
+region 0x190328,4
+.irp addr,0x4d97f0,0x4c5894,0x4c5898,0x4c5aac,0x8564ec,0x7533c8,0x507470,0x547498,0x5474a4,0x50748c,0x1d0028,0x4afbe0,0x4af818,0x92ab24,0x9d6314,0x4d8578
+region \addr,4
+.endr
+.irp addr,0x835034,0x4b95e4,0x4b95e8,0x507368,0x54749c,0x507478,0x5474a0,0x5474b0,0x4c4e78,0x5927a4,0x59f890,0x4c5aa0,0x4c5aa4,0x507474,0x507488,0x71b3e2,0x6e5a60,0x77b760
+region \addr,2
+.endr
+region 0x592bb0,48000
+region 0x4f7358,65536
+region 0x4dc4c8,440
+region 0x8319f0,12288
+region 0x3b00000,768
+region 0xaa2690,256
+region 0xaa2580,256
+region 0xaa2470,256
+region 0x549380,768
+region 0x550688,768
+region 0x549688,12288
+region 0x3b01000,262144
+region 0xaa2120,256
+region 0x7568d0,16640
+region 0x200000,614400
+call allocation_trace
+jmp trace_finish
+options_clock:
+mov $0x1234abcd,%eax
+ret

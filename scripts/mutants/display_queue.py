@@ -1,0 +1,21 @@
+TEST = "check-display-queue"
+MUTANTS = [
+    ("dispatch", "battlefield.cpp", "case 1: case 4: case 7: case 9:", "case 1: case 2: case 4: case 7: case 9:"),
+    ("pair", "battlefield.cpp", "mode == 8 && !table && !pointer", "mode == 8 && !table && pointer"),
+    ("shadow", "battlefield.cpp", "case 7: dst = half(dst)", "case 7: dst = dst >> 1"),
+    ("packed", "battlefield.cpp", "pixels[at] | (high << 8)", "high | (pixels[at] << 8)"),
+    ("pixel", "battlefield.cpp", "level <= 255 && x >= 0", "level <= 255 && x > 0"),
+    ("box", "battlefield.cpp", "16*((i - start) & 1)", "16*((i - start + 1) & 1)"),
+    ("owner", "battlefield.cpp", "std::int8_t(owner) >> 4", "std::int8_t(owner) >> 5"),
+    ("bank", "battlefield.cpp", "table += 8;", "table += 7;"),
+    ("dither", "battlefield.cpp", "((i ^ y) & 1)", "((i ^ y) & 0)"),
+    ("fog", "battlefield.cpp", "(y & 3) * 10", "(y & 3) * 9"),
+    ("clamp", "battlefield.cpp", "std::min(r.maximum, std::max(r.minimum, level))", "std::min(r.maximum, std::max(0, level))"),
+    ("save", "battlefield.cpp", "saved + std::size_t(i - sx)", "saved + std::size_t(i - start)"),
+    ("cursor", "battlefield.cpp", "if (pointer) visit(true);", "if (!pointer) visit(true);"),
+    ("bounds", "battlefield.cpp", "x > 638 || y < 0", "x > 639 || y < 0"),
+    ("levels", "battlefield.cpp", "descriptor->span_level.fill(2)", "descriptor->span_level.fill(3)"),
+    ("color", "battlefield.cpp", "descriptor->span_color.fill(value)", "descriptor->span_color.fill(0)"),
+    ("corners", "battlefield.cpp", "std::min(6, w / 2)", "std::min(5, w / 2)"),
+    ("selection", "battlefield.cpp", "blend(pixel, value, 2)", "blend(pixel, value, 3)"),
+]

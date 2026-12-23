@@ -1,0 +1,21 @@
+TEST = "check-special-effects"
+MUTANTS = [
+    ("rise", "object_frame.cpp", "o.u32(0x5c) + 0x2000", "o.u32(0x5c) + 0x2001"),
+    ("smoke", "object_frame.cpp", "o.u32(0x88) & 1) && std::int16_t", "o.u32(0x88) & 2) && std::int16_t"),
+    ("turn", "object_frame.cpp", "2*(y - ty)", "y - ty"),
+    ("slow", "object_frame.cpp", "speed -= 0x1000", "speed -= 0x1100"),
+    ("slot", "object_frame.cpp", "distance(w.slots[1].i16(0x12), y, tx, ty)", "distance(x, y, tx, ty)"),
+    ("blast", "object_frame.cpp", "abs16(y - ty) <= 6", "abs16(y - ty) <= 5"),
+    ("protected", "object_frame.cpp", "<= 85 && !b.u32(0xb4)", "<= 85"),
+    ("shadow", "object_frame.cpp", "dy + s.i16(0x5e)", "dy - s.i16(0x5e)"),
+    ("duplicate", "object_frame.cpp", "place(0, 128); // repeated", "place(0, -128); // repeated"),
+    ("release", "object_frame.cpp", "case 0x42f0c0: release(index);", "case 0x42f0c0:"),
+    ("origin", "object_frame.cpp", "o.set32(0x50, o.u32(0x10));", "o.set32(0x50, o.u32(0x10)+1);"),
+    ("bends", "object_frame.cpp", "bends >= 2", "bends >= 1"),
+    ("alternate", "object_frame.cpp", "skip = !skip;", "skip = false;"),
+    ("impact", "object_frame.cpp", "o.set32(0x70, 1);", "o.set32(0x70, 0);"),
+    ("tail", "object_frame.cpp", "o.u32(0x64) + elapsed", "o.u32(0x64) + 1 + elapsed"),
+    ("flag", "object_frame.cpp", "u.set16(0xc2, home ? 0xffff : index)", "u.set16(0xc2, index)"),
+    ("capture", "object_frame.cpp", "field_668ccc) == side ? 1", "field_668ccc) != side ? 1"),
+    ("base", "object_frame.cpp", "tile == 0x491 || tile == 0x49b ?", "tile == 0x492 || tile == 0x49b ?"),
+]
